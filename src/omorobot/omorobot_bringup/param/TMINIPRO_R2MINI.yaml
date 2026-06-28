@@ -1,0 +1,31 @@
+ydlidar_ros2_driver_node:
+  ros__parameters:
+    port: /dev/ttyLIDAR
+    frame_id: base_scan
+    # 무시할 각도 영역 (필요에 따라 유지)
+    ignore_array: "-163.0, -149.0, -152.0, -139.0, -98.0, -82.0, 80.0, 100.0, 142.0, 150.0, 152.0, 160.0"
+    baudrate: 230400
+    lidar_type: 1
+    device_type: 0
+    sample_rate: 4
+    # intensity_bit: 8
+    abnormal_check_count: 4
+    
+    # [수정 핵심 1] 해상도 고정 해제 및 버퍼 확장
+    fixed_resolution: false  # 데이터를 있는 그대로 다 받도록 해제
+    fixed_size: 1000        # 데이터 그릇을 넉넉하게 확장 (체크섬 에러 방지)
+    
+    reversion: true
+    inverted: true
+    auto_reconnect: true
+    isSingleChannel: false
+    # intensity: true
+    support_motor_dtr: false
+    
+    # [수정 핵심 2] 각도 범위 및 샘플링 최적화
+    angle_max: 180.0
+    angle_min: -180.0
+    range_max: 12.0
+    range_min: 0.1
+    frequency: 10.0
+    invalid_range_is_inf: true  # 에러 방지를 위해 무효값은 무한대로 처리
